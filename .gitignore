@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Environment
+.env
+.env.local
+
+# Downloaded docs & local Postgres volume
+data/
+pgdata/
+
+# Local HuggingFace cache if stored in project
+.cache/
+
+# macOS
+.DS_Store

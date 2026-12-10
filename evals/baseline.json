@@ -1,0 +1,1003 @@
+{
+  "config": {
+    "SEARCH_MODE": "hybrid",
+    "USE_RERANKER": true,
+    "EMBED_MODEL": "BAAI/bge-small-en-v1.5",
+    "RERANK_MODEL": "BAAI/bge-reranker-base",
+    "CANDIDATE_K": 20,
+    "RERANK_TOP_N": 20,
+    "FINAL_TOP_K": 5,
+    "RRF_K": 60,
+    "VECTOR_WEIGHT": 1.0,
+    "KEYWORD_WEIGHT": 1.0,
+    "MAX_CHUNK_CHARS": 1200,
+    "CHUNK_OVERLAP_CHARS": 200,
+    "SPLIT_HEADING_LEVEL": 3,
+    "PREPEND_CONTEXT": true,
+    "LLM_MODEL": "qwen2.5:7b",
+    "JUDGE_MODEL": "qwen2.5:7b"
+  },
+  "summary": {
+    "num_questions": 30,
+    "elapsed_seconds": 297.2,
+    "retrieval_hit_rate": 1.0,
+    "mrr": 0.9833,
+    "answer_score_avg": 0.8167,
+    "answer_pass_rate": 0.6333,
+    "citation_presence_rate": 0.8333,
+    "expected_citation_rate": 0.8,
+    "by_category": {
+      "conceptual": {
+        "count": 10,
+        "hit_rate": 1.0,
+        "mrr": 0.95,
+        "answer_score_avg": 0.7
+      },
+      "exact_api": {
+        "count": 12,
+        "hit_rate": 1.0,
+        "mrr": 1.0,
+        "answer_score_avg": 0.9583
+      },
+      "nuance": {
+        "count": 8,
+        "hit_rate": 1.0,
+        "mrr": 1.0,
+        "answer_score_avg": 0.75
+      }
+    }
+  },
+  "results": [
+    {
+      "id": 1,
+      "category": "conceptual",
+      "question": "How do you schedule a function to run after a FastAPI response is returned, and when should you use Celery instead of BackgroundTasks?",
+      "expected_sources": [
+        "tutorial/background-tasks.md"
+      ],
+      "retrieved_sources": [
+        "tutorial/background-tasks.md",
+        "advanced/advanced-dependencies.md",
+        "advanced/response-directly.md",
+        "tutorial/response-model.md",
+        "tutorial/background-tasks.md"
+      ],
+      "hit": true,
+      "first_match_rank": 1,
+      "reciprocal_rank": 1.0,
+      "expected_answer": "Import BackgroundTasks, declare a parameter of type BackgroundTasks in your path operation function (or dependency), and call background_tasks.add_task(func, *args, **kwargs). Use Celery instead when you need heavy background computation across multiple processes or servers and don't need to share in-process memory or objects with the FastAPI app.",
+      "answer": "To schedule a function to run after a FastAPI response is returned, you can use the `BackgroundTasks` class. For small background tasks like sending email notifications, `BackgroundTasks` is sufficient. However, for heavy background computation that doesn't need to be run by the same process, you might benefit from using tools like Celery, which requires more complex configurations but allows running background tasks in multiple processes and servers. [tutorial/background-tasks.md]",
+      "judge": {
+        "score": 1.0,
+        "correct": true,
+        "reason": "The answer accurately describes using BackgroundTasks and provides a valid use case for Celery."
+      },
+      "citations": {
+        "has_citation": true,
+        "has_expected_citation": true,
+        "cited_sources": [
+          "tutorial/background-tasks.md"
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "category": "exact_api",
+      "question": "What is the difference between FastAPI's BackgroundTasks and Starlette's BackgroundTask (singular)?",
+      "expected_sources": [
+        "tutorial/background-tasks.md"
+      ],
+      "retrieved_sources": [
+        "tutorial/background-tasks.md",
+        "tutorial/handling-errors.md",
+        "tutorial/background-tasks.md",
+        "tutorial/background-tasks.md",
+        "tutorial/background-tasks.md"
+      ],
+      "hit": true,
+      "first_match_rank": 1,
+      "reciprocal_rank": 1.0,
+      "expected_answer": "BackgroundTasks comes from starlette.background and can be declared directly as a path operation or dependency parameter so FastAPI creates and injects it automatically (and merges tasks across dependencies). BackgroundTask (without the s) requires manually creating the object and attaching it to a Starlette Response you return.",
+      "answer": "FastAPI's `BackgroundTasks` is used as a path operation function parameter, allowing FastAPI to handle the background task management for you. In contrast, Starlette's `BackgroundTask` (singular) requires you to create the object manually and return a Starlette `Response` including it. [tutorial/background-tasks.md]",
+      "judge": {
+        "score": 1.0,
+        "correct": true,
+        "reason": "The answer accurately describes the differences between FastAPI's BackgroundTasks and Starlette's BackgroundTask."
+      },
+      "citations": {
+        "has_citation": true,
+        "has_expected_citation": true,
+        "cited_sources": [
+          "tutorial/background-tasks.md"
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "category": "conceptual",
+      "question": "Why does FastAPI warn against using a '*' wildcard for CORS allowed origins when requests include credentials?",
+      "expected_sources": [
+        "tutorial/cors.md"
+      ],
+      "retrieved_sources": [
+        "tutorial/cors.md",
+        "tutorial/cors.md",
+        "tutorial/cors.md",
+        "tutorial/cors.md",
+        "tutorial/cors.md"
+      ],
+      "hit": true,
+      "first_match_rank": 1,
+      "reciprocal_rank": 1.0,
+      "expected_answer": "A '*' wildcard excludes communication involving credentials such as cookies and Authorization headers (like Bearer tokens), so you should specify allowed origins explicitly for everything to work correctly.",
+      "answer": "FastAPI warns against using a '*' wildcard for CORS allowed origins when requests include credentials because it excludes the necessary mechanisms for handling credentials, such as cookies and Authorization headers. This setup is insufficient for browsers to permit the use of credentials in cross-domain requests, as required for proper functionality. [tutorial/cors.md]",
+      "judge": {
+        "score": 1.0,
+        "correct": true,
+        "reason": "The answer accurately covers the key facts about why a '*' wildcard is insufficient for handling credentials in CORS."
+      },
+      "citations": {
+        "has_citation": true,
+        "has_expected_citation": true,
+        "cited_sources": [
+          "tutorial/cors.md"
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "category": "conceptual",
+      "question": "How do you execute teardown or cleanup code after a response in a FastAPI dependency, and how many yield statements can it have?",
+      "expected_sources": [
+        "tutorial/dependencies/dependencies-with-yield.md"
+      ],
+      "retrieved_sources": [
+        "tutorial/dependencies/dependencies-with-yield.md",
+        "tutorial/dependencies/dependencies-with-yield.md",
+        "tutorial/dependencies/dependencies-with-yield.md",
+        "advanced/advanced-dependencies.md",
+        "tutorial/dependencies/dependencies-with-yield.md"
+      ],
+      "hit": true,
+      "first_match_rank": 1,
+      "reciprocal_rank": 1.0,
+      "expected_answer": "Use yield instead of return in the dependency function and put the cleanup code after the yield statement. You must use yield only a single time per dependency.",
+      "answer": "To execute teardown or cleanup code after a response in a FastAPI dependency, you should use `yield` exactly once per dependency. Any function that is valid to use with `@contextlib.contextmanager` or `@contextlib.asynccontextmanager` can be used as a FastAPI dependency, and this allows for the execution of code after the response is sent. [tutorial/dependencies/dependencies-with-yield.md]",
+      "judge": {
+        "score": 0.5,
+        "correct": false,
+        "reason": "The answer is partially correct but does not fully cover the key facts and includes unnecessary information."
+      },
+      "citations": {
+        "has_citation": true,
+        "has_expected_citation": true,
+        "cited_sources": [
+          "tutorial/dependencies/dependencies-with-yield.md"
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "category": "exact_api",
+      "question": "How do you stop FastAPI from caching a sub-dependency's value when it is used multiple times in the same request?",
+      "expected_sources": [
+        "tutorial/dependencies/sub-dependencies.md"
+      ],
+      "retrieved_sources": [
+        "tutorial/dependencies/sub-dependencies.md",
+        "advanced/advanced-dependencies.md",
+        "advanced/advanced-dependencies.md",
+        "advanced/advanced-dependencies.md",
+        "tutorial/dependencies/dependencies-with-yield.md"
+      ],
+      "hit": true,
+      "first_match_rank": 1,
+      "reciprocal_rank": 1.0,
+      "expected_answer": "Set use_cache=False inside Depends(), for example Depends(get_value, use_cache=False).",
+      "answer": "To stop FastAPI from caching a sub-dependency's value when it is used multiple times in the same request, you can set the `use_cache=False` parameter when using `Depends`. For example:\n\n```python\nasync def needy_dependency(\n    fresh_value: Annotated[str, Depends(get_value, use_cache=False)],\n):\n    return {\"fresh_value\": fresh_value}\n```\n\nThis ensures that the dependency is called every time it is needed in the request, rather than using a cached value. [tutorial/dependencies/sub-dependencies.md]",
+      "judge": {
+        "score": 1.0,
+        "correct": true,
+        "reason": "The answer accurately describes how to prevent caching of a sub-dependency in FastAPI."
+      },
+      "citations": {
+        "has_citation": true,
+        "has_expected_citation": true,
+        "cited_sources": [
+          "tutorial/dependencies/sub-dependencies.md"
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "category": "conceptual",
+      "question": "How do you apply a dependency to every path operation in a FastAPI application?",
+      "expected_sources": [
+        "tutorial/dependencies/global-dependencies.md"
+      ],
+      "retrieved_sources": [
+        "tutorial/dependencies/global-dependencies.md",
+        "tutorial/dependencies/index.md",
+        "tutorial/dependencies/index.md",
+        "tutorial/dependencies/index.md",
+        "tutorial/dependencies/dependencies-with-yield.md"
+      ],
+      "hit": true,
+      "first_match_rank": 1,
+      "reciprocal_rank": 1.0,
+      "expected_answer": "Pass the dependencies list directly when creating the FastAPI application instance (e.g., FastAPI(dependencies=[Depends(...)])) so they run for all path operations in the app.",
+      "answer": "To apply a dependency to every path operation in a FastAPI application, you can add the dependency directly to the `FastAPI` application instance, rather than to individual path operation decorators. This ensures the dependency is applied to all path operations in the application. [tutorial/dependencies/global-dependencies.md]",
+      "judge": {
+        "score": 0.5,
+        "correct": false,
+        "reason": "The answer is partially correct but does not provide the exact code snippet or method as in the expected answer."
+      },
+      "citations": {
+        "has_citation": true,
+        "has_expected_citation": true,
+        "cited_sources": [
+          "tutorial/dependencies/global-dependencies.md"
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "category": "exact_api",
+      "question": "How do you return an HTTP error response from a path operation using HTTPException, and should you return or raise it?",
+      "expected_sources": [
+        "tutorial/handling-errors.md"
+      ],
+      "retrieved_sources": [
+        "tutorial/handling-errors.md",
+        "tutorial/dependencies/dependencies-with-yield.md",
+        "tutorial/handling-errors.md",
+        "advanced/custom-response.md",
+        "tutorial/handling-errors.md"
+      ],
+      "hit": true,
+      "first_match_rank": 1,
+      "reciprocal_rank": 1.0,
+      "expected_answer": "Import HTTPException from fastapi and raise it (do not return it), because it is a normal Python exception with additional API error data such as status_code and detail.",
+      "answer": "You should raise an `HTTPException` in your code to return an HTTP error response. Because it's a Python exception, you raise it rather than return it. Raising `HTTPException` from inside a utility function will terminate the request and send the HTTP error to the client immediately. [tutorial/handling-errors.md]",
+      "judge": {
+        "score": 1.0,
+        "correct": true,
+        "reason": "The answer accurately describes how to use HTTPException and is consistent with the expected answer."
+      },
+      "citations": {
+        "has_citation": true,
+        "has_expected_citation": true,
+        "cited_sources": [
+          "tutorial/handling-errors.md"
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "category": "exact_api",
+      "question": "How do you override FastAPI's default handler for invalid request data?",
+      "expected_sources": [
+        "tutorial/handling-errors.md"
+      ],
+      "retrieved_sources": [
+        "tutorial/handling-errors.md",
+        "tutorial/handling-errors.md",
+        "tutorial/handling-errors.md",
+        "tutorial/handling-errors.md",
+        "tutorial/handling-errors.md"
+      ],
+      "hit": true,
+      "first_match_rank": 1,
+      "reciprocal_rank": 1.0,
+      "expected_answer": "Import RequestValidationError and register a custom handler decorated with @app.exception_handler(RequestValidationError), which receives the Request and the exception.",
+      "answer": "To override FastAPI's default handler for invalid request data, you need to import `RequestValidationError` and use it to decorate an exception handler function. This handler will receive a `Request` and the `RequestValidationError` exception. You can then customize the response to provide a more user-friendly error message or format. [1]",
+      "judge": {
+        "score": 1.0,
+        "correct": true,
+        "reason": "The answer accurately describes the process of overriding FastAPI's default handler for invalid request data."
+      },
+      "citations": {
+        "has_citation": false,
+        "has_expected_citation": false,
+        "cited_sources": []
+      }
+    },
+    {
+      "id": 9,
+      "category": "nuance",
+      "question": "What decorator creates an HTTP middleware in FastAPI, and when do yield dependency exit code and background tasks execute relative to middleware?",
+      "expected_sources": [
+        "tutorial/middleware.md"
+      ],
+      "retrieved_sources": [
+        "tutorial/middleware.md",
+        "advanced/advanced-dependencies.md",
+        "tutorial/dependencies/dependencies-with-yield.md",
+        "advanced/advanced-dependencies.md",
+        "advanced/advanced-dependencies.md"
+      ],
+      "hit": true,
+      "first_match_rank": 1,
+      "reciprocal_rank": 1.0,
+      "expected_answer": "Use the @app.middleware('http') decorator on a function receiving request and call_next. Both the exit code of dependencies with yield and any background tasks run after the middleware.",
+      "answer": "FastAPI does not have a specific decorator for creating HTTP middleware; middleware is typically implemented as a function that processes requests and responses. The exit code of dependencies with `yield` executes after the corresponding path operation function but before the response is sent back to the client. Background tasks, on the other hand, run after all middleware and dependencies, including the exit code of yield dependencies, as described in the documentation [1] and [4]. [1] [4]",
+      "judge": {
+        "score": 0.5,
+        "correct": false,
+        "reason": "Partially correct, but the answer is not as concise and misses the exact decorator name and the order of execution."
+      },
+      "citations": {
+        "has_citation": false,
+        "has_expected_citation": false,
+        "cited_sources": []
+      }
+    },
+    {
+      "id": 10,
+      "category": "conceptual",
+      "question": "When should you use the response_model decorator parameter instead of a Python return type annotation on a path operation function?",
+      "expected_sources": [
+        "tutorial/response-model.md"
+      ],
+      "retrieved_sources": [
+        "tutorial/response-model.md",
+        "tutorial/response-model.md",
+        "tutorial/response-model.md",
+        "tutorial/response-model.md",
+        "tutorial/response-model.md"
+      ],
+      "hit": true,
+      "first_match_rank": 1,
+      "reciprocal_rank": 1.0,
+      "expected_answer": "Use response_model when your function returns a different type than the declared schema\u2014such as a dict or database object that you want validated, filtered, and documented as a Pydantic model\u2014so type checkers and editors don't report a return type mismatch.",
+      "answer": "You should use the `response_model` decorator parameter instead of a Python return type annotation when you need to return a specific type like a dictionary or a database object, but you want to declare the return type as a Pydantic model. This allows Pydantic to handle data validation and documentation, even though the actual return type differs from the declared type. [tutorial/response-model.md]",
+      "judge": {
+        "score": 0.5,
+        "correct": false,
+        "reason": "The answer is partially correct but lacks the key detail about the validation and documentation aspect."
+      },
+      "citations": {
+        "has_citation": true,
+        "has_expected_citation": true,
+        "cited_sources": [
+          "tutorial/response-model.md"
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "category": "exact_api",
+      "question": "How do you omit unset default values from a FastAPI response so only explicitly set fields are serialized?",
+      "expected_sources": [
+        "tutorial/response-model.md"
+      ],
+      "retrieved_sources": [
+        "tutorial/response-model.md",
+        "tutorial/response-model.md",
+        "tutorial/response-model.md",
+        "tutorial/query-params-str-validations.md",
+        "advanced/custom-response.md"
+      ],
+      "hit": true,
+      "first_match_rank": 1,
+      "reciprocal_rank": 1.0,
+      "expected_answer": "Set response_model_exclude_unset=True in the path operation decorator.",
+      "answer": "To omit unset default values from a FastAPI response and only include explicitly set fields, you can set the `response_model_exclude_unset=True` parameter in the path operation decorator. This will ensure that fields with default values that were not explicitly set in the request data are not included in the response. [tutorial/response-model.md]",
+      "judge": {
+        "score": 1.0,
+        "correct": true,
+        "reason": "The answer is accurate and covers the key facts."
+      },
+      "citations": {
+        "has_citation": true,
+        "has_expected_citation": true,
+        "cited_sources": [
+          "tutorial/response-model.md"
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "category": "exact_api",
+      "question": "Where is status_code declared in FastAPI, and what types of values can it receive?",
+      "expected_sources": [
+        "tutorial/response-status-code.md"
+      ],
+      "retrieved_sources": [
+        "tutorial/response-status-code.md",
+        "advanced/response-change-status-code.md",
+        "advanced/additional-responses.md",
+        "advanced/additional-responses.md",
+        "advanced/additional-status-codes.md"
+      ],
+      "hit": true,
+      "first_match_rank": 1,
+      "reciprocal_rank": 1.0,
+      "expected_answer": "status_code is declared as a parameter of the path operation decorator (such as @app.get or @app.post), not the function itself. It accepts an integer HTTP status code or an IntEnum like Python's http.HTTPStatus.",
+      "answer": "The `status_code` parameter is declared as a parameter of the path operation decorators (`@app.get()`, `@app.post()`, etc.) and can receive a number with the HTTP status code or an `IntEnum` such as Python's `http.HTTPStatus` [tutorial/response-status-code.md].",
+      "judge": {
+        "score": 1.0,
+        "correct": true,
+        "reason": "The answer accurately covers where `status_code` is declared and the types of values it can receive."
+      },
+      "citations": {
+        "has_citation": true,
+        "has_expected_citation": true,
+        "cited_sources": [
+          "tutorial/response-status-code.md"
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "category": "conceptual",
+      "question": "What are the advantages of using UploadFile over bytes for uploaded files, and what package must be installed to handle uploads?",
+      "expected_sources": [
+        "tutorial/request-files.md"
+      ],
+      "retrieved_sources": [
+        "tutorial/request-files.md",
+        "tutorial/request-files.md",
+        "tutorial/request-files.md",
+        "tutorial/request-files.md",
+        "tutorial/request-files.md"
+      ],
+      "hit": true,
+      "first_match_rank": 1,
+      "reciprocal_rank": 1.0,
+      "expected_answer": "You must install python-multipart. UploadFile uses a SpooledTemporaryFile (stored in memory up to a limit then spilled to disk, good for large files), provides metadata like filename and content_type, has an async file-like interface, and does not require File() as a default value.",
+      "answer": "The advantages of using `UploadFile` over `bytes` for uploaded files include:\n\n- It uses a \"spooled\" file, stored in memory up to a maximum size limit, after which it is stored on disk.\n- It works well for large files like images, videos, large binaries, etc., without consuming all the memory.\n- It allows getting metadata from the uploaded file.\n- It provides an actual Python `SpooledTemporaryFile` object, which can be passed directly to other libraries expecting a file-like object.\n- It has an `async` interface.\n\nNo additional package needs to be installed to handle uploads with `UploadFile`, as it is part of the FastAPI framework. [tutorial/request-files.md]",
+      "judge": {
+        "score": 0.5,
+        "correct": false,
+        "reason": "Missing the need to install python-multipart and incorrectly stated that no additional package is needed."
+      },
+      "citations": {
+        "has_citation": true,
+        "has_expected_citation": true,
+        "cited_sources": [
+          "tutorial/request-files.md"
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "category": "exact_api",
+      "question": "What does jsonable_encoder() return and why is it useful for Pydantic models containing datetime objects?",
+      "expected_sources": [
+        "tutorial/encoder.md"
+      ],
+      "retrieved_sources": [
+        "tutorial/encoder.md",
+        "advanced/response-directly.md",
+        "advanced/response-directly.md",
+        "advanced/custom-response.md",
+        "tutorial/first-steps.md"
+      ],
+      "hit": true,
+      "first_match_rank": 1,
+      "reciprocal_rank": 1.0,
+      "expected_answer": "jsonable_encoder() returns a standard Python data structure (like a dict or list) whose values are all JSON-compatible\u2014converting Pydantic models to dicts and datetime objects to ISO-format strings\u2014rather than a JSON string, so it can be passed to json.dumps() or stored in a database.",
+      "answer": "`jsonable_encoder` returns a JSON-compatible version of the input object, converting non-JSON-compatible types like `datetime` objects to JSON-compatible formats, such as strings in ISO format. This is useful for Pydantic models containing `datetime` objects because it ensures that the entire model can be serialized to JSON, making it suitable for APIs that require JSON-compliant responses. [tutorial/encoder.md]",
+      "judge": {
+        "score": 1.0,
+        "correct": true,
+        "reason": "The answer accurately describes the function and utility of `jsonable_encoder()` as requested."
+      },
+      "citations": {
+        "has_citation": true,
+        "has_expected_citation": true,
+        "cited_sources": [
+          "tutorial/encoder.md"
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "category": "nuance",
+      "question": "How do you implement partial updates with PATCH in FastAPI without overwriting existing fields with Pydantic default values?",
+      "expected_sources": [
+        "tutorial/body-updates.md"
+      ],
+      "retrieved_sources": [
+        "tutorial/body-updates.md",
+        "tutorial/body-updates.md",
+        "tutorial/body-updates.md",
+        "tutorial/body-updates.md",
+        "tutorial/body-updates.md"
+      ],
+      "hit": true,
+      "first_match_rank": 1,
+      "reciprocal_rank": 1.0,
+      "expected_answer": "Dump the incoming Pydantic model with model_dump(exclude_unset=True) to keep only fields actually sent in the request, then update a copy of the stored model using stored_model.model_copy(update=update_data).",
+      "answer": "To implement partial updates with PATCH in FastAPI without overwriting existing fields with Pydantic default values, you can:\n\n1. Retrieve the stored data.\n2. Put that data in a Pydantic model.\n3. Generate a `dict` without default values from the input model (using `exclude_unset`).\n4. Create a copy of the stored model, updating its attributes with the received partial updates (using the `update` parameter).\n5. Convert the copied model to something that can be stored in your DB (using `jsonable_encoder`).\n\nThis approach ensures that only the values actually set by the user are updated, preserving the default values of other fields. [1]",
+      "judge": {
+        "score": 1.0,
+        "correct": true,
+        "reason": "The answer accurately describes the steps to implement partial updates with PATCH in FastAPI without overwriting existing fields."
+      },
+      "citations": {
+        "has_citation": false,
+        "has_expected_citation": false,
+        "cited_sources": []
+      }
+    },
+    {
+      "id": 16,
+      "category": "conceptual",
+      "question": "Why does path operation declaration order matter when you define both /users/me and /users/{user_id}?",
+      "expected_sources": [
+        "tutorial/path-params.md"
+      ],
+      "retrieved_sources": [
+        "tutorial/path-params.md",
+        "advanced/security/oauth2-scopes.md",
+        "tutorial/dependencies/index.md",
+        "advanced/security/oauth2-scopes.md",
+        "tutorial/security/get-current-user.md"
+      ],
+      "hit": true,
+      "first_match_rank": 1,
+      "reciprocal_rank": 1.0,
+      "expected_answer": "Path operations are evaluated in order, so /users/me must be declared before /users/{user_id}; otherwise /users/{user_id} would match /users/me first and treat 'me' as the user_id parameter.",
+      "answer": "Path operation declaration order matters because FastAPI evaluates paths in the order they are defined. If `/users/me` is declared after `/users/{user_id}`, the latter would incorrectly match the former, treating `me` as a parameter value instead of a fixed path. [tutorial/path-params.md]",
+      "judge": {
+        "score": 0.5,
+        "correct": false,
+        "reason": "The answer is partially correct but does not explicitly mention that /users/me must be declared before /users/{user_id}."
+      },
+      "citations": {
+        "has_citation": true,
+        "has_expected_citation": true,
+        "cited_sources": [
+          "tutorial/path-params.md"
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "category": "exact_api",
+      "question": "Which two imports are used to attach string validation constraints like max_length to a query parameter, and which FastAPI version added Annotated support?",
+      "expected_sources": [
+        "tutorial/query-params-str-validations.md"
+      ],
+      "retrieved_sources": [
+        "tutorial/query-params-str-validations.md",
+        "tutorial/path-params-numeric-validations.md",
+        "tutorial/query-params-str-validations.md",
+        "tutorial/query-params-str-validations.md",
+        "tutorial/query-params-str-validations.md"
+      ],
+      "hit": true,
+      "first_match_rank": 1,
+      "reciprocal_rank": 1.0,
+      "expected_answer": "Import Query from fastapi and Annotated from typing. FastAPI added support for Annotated (and started recommending it) in version 0.95.0 (docs note upgrading to at least 0.95.1).",
+      "answer": "To attach string validation constraints like max_length to a query parameter, you need to import `Query` from `fastapi` and `Annotated` from `typing`. This feature was added in FastAPI version 0.95.0. [tutorial/query-params-str-validations.md]",
+      "judge": {
+        "score": 1.0,
+        "correct": true,
+        "reason": "The answer accurately covers the key facts."
+      },
+      "citations": {
+        "has_citation": true,
+        "has_expected_citation": true,
+        "cited_sources": [
+          "tutorial/query-params-str-validations.md"
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "category": "nuance",
+      "question": "Are JWT tokens encrypted or signed, and which Python library do the FastAPI docs install to create and verify JWTs?",
+      "expected_sources": [
+        "tutorial/security/oauth2-jwt.md"
+      ],
+      "retrieved_sources": [
+        "tutorial/security/oauth2-jwt.md",
+        "tutorial/security/oauth2-jwt.md",
+        "tutorial/security/oauth2-jwt.md",
+        "tutorial/security/oauth2-jwt.md",
+        "tutorial/index.md"
+      ],
+      "hit": true,
+      "first_match_rank": 1,
+      "reciprocal_rank": 1.0,
+      "expected_answer": "JWT tokens are signed, not encrypted\u2014anyone can decode and read their contents, but the signature lets the server verify the token was issued by it and not tampered with. The FastAPI docs install PyJWT (pyjwt).",
+      "answer": "JWT tokens are signed, not encrypted, meaning anyone can recover the information from the contents, but they can verify that the token was issued by the expected party. The FastAPI documentation installs `PyJWT` to create and verify JWT tokens [1].",
+      "judge": {
+        "score": 1.0,
+        "correct": true,
+        "reason": "The answer accurately describes the nature of JWT tokens and correctly identifies the Python library used by FastAPI."
+      },
+      "citations": {
+        "has_citation": false,
+        "has_expected_citation": false,
+        "cited_sources": []
+      }
+    },
+    {
+      "id": 19,
+      "category": "nuance",
+      "question": "In the OAuth2 password flow, what exact field names and request format must a client send to the login endpoint?",
+      "expected_sources": [
+        "tutorial/security/simple-oauth2.md"
+      ],
+      "retrieved_sources": [
+        "tutorial/security/simple-oauth2.md",
+        "tutorial/security/simple-oauth2.md",
+        "tutorial/request-forms.md",
+        "tutorial/security/first-steps.md",
+        "tutorial/security/first-steps.md"
+      ],
+      "hit": true,
+      "first_match_rank": 1,
+      "reciprocal_rank": 1.0,
+      "expected_answer": "The OAuth2 spec requires the fields to be named exactly username and password (not email or user-name) and sent as form data rather than JSON. An optional singular form field named scope with space-separated permission strings may also be sent.",
+      "answer": "In the OAuth2 password flow, a client must send the `username` and `password` fields as form data. This is specified by the OAuth2 spec and must be adhered to for compatibility. [tutorial/security/simple-oauth2.md]",
+      "judge": {
+        "score": 0.5,
+        "correct": false,
+        "reason": "Missing the optional `scope` field."
+      },
+      "citations": {
+        "has_citation": true,
+        "has_expected_citation": true,
+        "cited_sources": [
+          "tutorial/security/simple-oauth2.md"
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "category": "exact_api",
+      "question": "How do you stream Server-Sent Events (SSE) from a FastAPI endpoint?",
+      "expected_sources": [
+        "tutorial/server-sent-events.md"
+      ],
+      "retrieved_sources": [
+        "tutorial/server-sent-events.md",
+        "tutorial/server-sent-events.md",
+        "tutorial/server-sent-events.md",
+        "tutorial/server-sent-events.md",
+        "tutorial/server-sent-events.md"
+      ],
+      "hit": true,
+      "first_match_rank": 1,
+      "reciprocal_rank": 1.0,
+      "expected_answer": "Use yield in your path operation function and set response_class=EventSourceResponse, importing EventSourceResponse from fastapi.sse. Each yielded item is JSON-encoded into the data: field of a text/event-stream event.",
+      "answer": "To stream Server-Sent Events (SSE) from a FastAPI endpoint, use an `async` path operation function and set `response_class=EventSourceResponse`. Yield items in your function, and each item will be encoded as JSON and sent in the `data:` field of an SSE event. You can also use regular `def` functions and use `yield`, but in this case, the return type should be `Iterable[Item]`. For more control, you can yield `ServerSentEvent` objects. [1] [4]",
+      "judge": {
+        "score": 0.5,
+        "correct": false,
+        "reason": "Missing the import statement for EventSourceResponse and the detail about using `yield` with `text/event-stream`."
+      },
+      "citations": {
+        "has_citation": false,
+        "has_expected_citation": false,
+        "cited_sources": []
+      }
+    },
+    {
+      "id": 21,
+      "category": "conceptual",
+      "question": "What package do you need to install to use FastAPI's TestClient, and why are standard TestClient test functions written with def instead of async def?",
+      "expected_sources": [
+        "tutorial/testing.md"
+      ],
+      "retrieved_sources": [
+        "advanced/async-tests.md",
+        "tutorial/testing.md",
+        "advanced/async-tests.md",
+        "advanced/dataclasses.md",
+        "tutorial/index.md"
+      ],
+      "hit": true,
+      "first_match_rank": 2,
+      "reciprocal_rank": 0.5,
+      "expected_answer": "Install httpx. TestClient handles calling the async FastAPI app synchronously behind the scenes so test functions use normal def without await and work directly with standard pytest.",
+      "answer": "To use FastAPI's TestClient, you need to install `httpx`. Standard TestClient test functions are written with `def` instead of `async def` because they are designed to be compatible with standard pytest tests, which expect `def` functions. [tutorial/testing.md]",
+      "judge": {
+        "score": 1.0,
+        "correct": true,
+        "reason": "The answer accurately covers the key facts about installing httpx and the reason for using def instead of async def."
+      },
+      "citations": {
+        "has_citation": true,
+        "has_expected_citation": true,
+        "cited_sources": [
+          "tutorial/testing.md"
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "category": "nuance",
+      "question": "How does mounting StaticFiles differ from using an APIRouter, and what does FastAPI recommend instead for hosting a frontend?",
+      "expected_sources": [
+        "tutorial/static-files.md"
+      ],
+      "retrieved_sources": [
+        "tutorial/static-files.md",
+        "tutorial/static-files.md",
+        "tutorial/static-files.md",
+        "tutorial/frontend.md",
+        "tutorial/static-files.md"
+      ],
+      "hit": true,
+      "first_match_rank": 1,
+      "reciprocal_rank": 1.0,
+      "expected_answer": "Mounting attaches a completely independent sub-application under a path prefix whose routes are not included in the main app's OpenAPI schema or docs, unlike APIRouter. For hosting a frontend, FastAPI recommends using app.frontend() instead, which wraps StaticFiles and adds support like client-side routing.",
+      "answer": "Mounting `StaticFiles` is different from using an `APIRouter` because `StaticFiles` is an \"independent\" application that handles all sub-paths under the specified path, whereas an `APIRouter` is integrated into the main application and its paths are relative to the main app's paths. FastAPI recommends using `app.frontend()` instead of `StaticFiles` for hosting a frontend, as it provides additional advantages for frontends, such as handling client-side routing. [tutorial/static-files.md] [tutorial/frontend.md]",
+      "judge": {
+        "score": 0.5,
+        "correct": false,
+        "reason": "The explanation about `StaticFiles` and `APIRouter` is partially correct but lacks detail. The recommendation for `app.frontend()` is accurate."
+      },
+      "citations": {
+        "has_citation": true,
+        "has_expected_citation": true,
+        "cited_sources": [
+          "tutorial/frontend.md",
+          "tutorial/static-files.md"
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "category": "nuance",
+      "question": "Why does the FastAPI SQL databases tutorial set check_same_thread=False for SQLite, and how does it ensure one database session per request?",
+      "expected_sources": [
+        "tutorial/sql-databases.md"
+      ],
+      "retrieved_sources": [
+        "tutorial/sql-databases.md",
+        "tutorial/sql-databases.md",
+        "advanced/advanced-dependencies.md",
+        "advanced/advanced-dependencies.md",
+        "tutorial/sql-databases.md"
+      ],
+      "hit": true,
+      "first_match_rank": 1,
+      "reciprocal_rank": 1.0,
+      "expected_answer": "check_same_thread=False allows SQLite to be used across multiple threads since a single FastAPI request can touch more than one thread (such as in dependencies). A single SQLModel Session per request is ensured by creating a dependency with yield that opens a new Session per request.",
+      "answer": "The `check_same_thread=False` setting allows FastAPI to use the same SQLite database in different threads, which is necessary because one request could use multiple threads (e.g., in dependencies). This setting, combined with creating a new `Session` for each request, ensures that a single database session is used per request. [tutorial/sql-databases.md]",
+      "judge": {
+        "score": 1.0,
+        "correct": true,
+        "reason": "The answer accurately covers the key facts about `check_same_thread=False` and the creation of a new session per request."
+      },
+      "citations": {
+        "has_citation": true,
+        "has_expected_citation": true,
+        "cited_sources": [
+          "tutorial/sql-databases.md"
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "category": "exact_api",
+      "question": "How do you create a shared resource once at startup and clean it up at shutdown using FastAPI's lifespan dependencies?",
+      "expected_sources": [
+        "advanced/lifespan.md"
+      ],
+      "retrieved_sources": [
+        "advanced/lifespan.md",
+        "tutorial/dependencies/dependencies-with-yield.md",
+        "advanced/lifespan.md",
+        "advanced/lifespan.md",
+        "advanced/testing-lifespan.md"
+      ],
+      "hit": true,
+      "first_match_rank": 1,
+      "reciprocal_rank": 1.0,
+      "expected_answer": "Use Depends(your_dependency, scope='lifespan') with a def or async def dependency that yields the resource and puts shutdown cleanup after yield (or returns it if no cleanup is needed). It can also be registered app-wide via FastAPI(dependencies=[Depends(..., scope='lifespan')]).",
+      "answer": "To create a shared resource once at startup and clean it up at shutdown using FastAPI's lifespan dependencies, you should use `Depends(your_dependency, scope=\"lifespan\")`. This tells FastAPI to call `your_dependency` once at startup, and the value returned by `yield` will be available across requests. FastAPI will run the cleanup code after `yield` when the application shuts down. [advanced/lifespan.md]",
+      "judge": {
+        "score": 1.0,
+        "correct": true,
+        "reason": "The answer accurately describes how to use FastAPI's lifespan dependencies for creating and cleaning up a shared resource."
+      },
+      "citations": {
+        "has_citation": true,
+        "has_expected_citation": true,
+        "cited_sources": [
+          "advanced/lifespan.md"
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "category": "exact_api",
+      "question": "How do you replace a dependency with a mock during tests in FastAPI?",
+      "expected_sources": [
+        "advanced/testing-dependencies.md"
+      ],
+      "retrieved_sources": [
+        "advanced/testing-dependencies.md",
+        "advanced/testing-lifespan.md",
+        "tutorial/dependencies/index.md",
+        "advanced/testing-dependencies.md",
+        "tutorial/dependencies/dependencies-with-yield.md"
+      ],
+      "hit": true,
+      "first_match_rank": 1,
+      "reciprocal_rank": 1.0,
+      "expected_answer": "Use the app.dependency_overrides dictionary on your FastAPI app, mapping the original dependency function as the key to your override function as the value.",
+      "answer": "To replace a dependency with a mock during tests in FastAPI, you can use the `app.dependency_overrides` attribute. You set the original dependency as the key and your mock dependency as the value in this dictionary. This allows FastAPI to call your mock instead of the original dependency during tests. Remember to reset the overrides to an empty dictionary after your tests to restore the original dependencies. [advanced/testing-dependencies.md]",
+      "judge": {
+        "score": 1.0,
+        "correct": true,
+        "reason": "The answer accurately describes how to use `app.dependency_overrides` to replace a dependency with a mock in FastAPI."
+      },
+      "citations": {
+        "has_citation": true,
+        "has_expected_citation": true,
+        "cited_sources": [
+          "advanced/testing-dependencies.md"
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "category": "conceptual",
+      "question": "Why can't you use TestClient inside async def test functions, and what tools do the FastAPI docs use for async tests instead?",
+      "expected_sources": [
+        "advanced/async-tests.md"
+      ],
+      "retrieved_sources": [
+        "advanced/async-tests.md",
+        "tutorial/testing.md",
+        "advanced/dataclasses.md",
+        "advanced/async-tests.md",
+        "advanced/stream-data.md"
+      ],
+      "hit": true,
+      "first_match_rank": 1,
+      "reciprocal_rank": 1.0,
+      "expected_answer": "TestClient's internal sync-to-async bridge doesn't work inside asynchronous test functions. Instead, use pytest.mark.anyio from AnyIO and call the app directly with HTTPX.",
+      "answer": "You cannot use `TestClient` inside `async def` test functions because the `TestClient` is based on HTTPX, which works with synchronous calls. The `TestClient` does some magic to call the asynchronous FastAPI application in normal `def` test functions, but this magic doesn't work in asynchronous functions. Instead, the FastAPI documentation suggests using HTTPX directly for async tests or using the `Asyncer` library to call blocking code from async functions [advanced/async-tests.md].",
+      "judge": {
+        "score": 0.5,
+        "correct": false,
+        "reason": "Partially correct, but misses the key point about `pytest.mark.anyio` and the official recommendation."
+      },
+      "citations": {
+        "has_citation": true,
+        "has_expected_citation": true,
+        "cited_sources": [
+          "advanced/async-tests.md"
+        ]
+      }
+    },
+    {
+      "id": 27,
+      "category": "exact_api",
+      "question": "Which CLI flag lets FastAPI trust X-Forwarded-For, X-Forwarded-Proto, and X-Forwarded-Host headers from a reverse proxy?",
+      "expected_sources": [
+        "advanced/behind-a-proxy.md"
+      ],
+      "retrieved_sources": [
+        "advanced/behind-a-proxy.md",
+        "advanced/behind-a-proxy.md",
+        "advanced/behind-a-proxy.md",
+        "advanced/behind-a-proxy.md",
+        "advanced/behind-a-proxy.md"
+      ],
+      "hit": true,
+      "first_match_rank": 1,
+      "reciprocal_rank": 1.0,
+      "expected_answer": "Pass --forwarded-allow-ips to fastapi run (for example, fastapi run --forwarded-allow-ips='*' when only a trusted proxy talks to the server).",
+      "answer": "The CLI flag that lets FastAPI trust X-Forwarded-For, X-Forwarded-Proto, and X-Forwarded-Host headers from a reverse proxy is `--forwarded-allow-ips`. This flag, when set, allows FastAPI to interpret these headers correctly. [advanced/behind-a-proxy.md]",
+      "judge": {
+        "score": 1.0,
+        "correct": true,
+        "reason": "The answer accurately provides the correct CLI flag and its purpose."
+      },
+      "citations": {
+        "has_citation": true,
+        "has_expected_citation": true,
+        "cited_sources": [
+          "advanced/behind-a-proxy.md"
+        ]
+      }
+    },
+    {
+      "id": 28,
+      "category": "nuance",
+      "question": "For maximum JSON serialization performance in FastAPI, should you declare a response_class alongside a response_model?",
+      "expected_sources": [
+        "advanced/custom-response.md"
+      ],
+      "retrieved_sources": [
+        "advanced/custom-response.md",
+        "advanced/response-directly.md",
+        "advanced/custom-response.md",
+        "advanced/response-directly.md",
+        "advanced/custom-response.md"
+      ],
+      "hit": true,
+      "first_match_rank": 1,
+      "reciprocal_rank": 1.0,
+      "expected_answer": "No. For maximum performance, declare a response_model and do not set response_class, because FastAPI will serialize directly to JSON using Pydantic (in Rust) instead of converting via jsonable_encoder and Python's standard json library inside JSONResponse.",
+      "answer": "No, for maximum JSON serialization performance in FastAPI, you should not declare a `response_class` alongside a `response_model`. Instead, you should declare a `response_model` and avoid declaring a `response_class` in the path operation decorator [advanced/response-directly.md].",
+      "judge": {
+        "score": 1.0,
+        "correct": true,
+        "reason": "The answer accurately reflects the recommended practice for performance in FastAPI."
+      },
+      "citations": {
+        "has_citation": true,
+        "has_expected_citation": false,
+        "cited_sources": [
+          "advanced/response-directly.md"
+        ]
+      }
+    },
+    {
+      "id": 29,
+      "category": "conceptual",
+      "question": "How can a path operation dynamically change the HTTP response status code (e.g., from 200 to 201) while still filtering the return value with response_model?",
+      "expected_sources": [
+        "advanced/response-change-status-code.md"
+      ],
+      "retrieved_sources": [
+        "advanced/response-change-status-code.md",
+        "advanced/response-change-status-code.md",
+        "advanced/response-headers.md",
+        "advanced/additional-status-codes.md",
+        "tutorial/response-model.md"
+      ],
+      "hit": true,
+      "first_match_rank": 1,
+      "reciprocal_rank": 1.0,
+      "expected_answer": "Declare a parameter of type Response in your path operation function (or dependency), set response.status_code on that temporary Response object, and still return your normal data object so FastAPI filters it through response_model and applies the updated status code.",
+      "answer": "To dynamically change the HTTP response status code while still filtering the return value with `response_model`, you can use a `Response` parameter in your path operation function. This allows you to set the `status_code` in the `Response` object, and FastAPI will use this to generate the final response, applying the `response_model` to filter and convert the return value. [advanced/response-change-status-code.md]",
+      "judge": {
+        "score": 1.0,
+        "correct": true,
+        "reason": "The answer accurately describes the method to dynamically change the HTTP response status code while using response_model."
+      },
+      "citations": {
+        "has_citation": true,
+        "has_expected_citation": true,
+        "cited_sources": [
+          "advanced/response-change-status-code.md"
+        ]
+      }
+    },
+    {
+      "id": 30,
+      "category": "nuance",
+      "question": "How do you limit request body size with max_body_size in FastAPI, what status code is returned when exceeded, and what caveat applies if middleware reads the body first?",
+      "expected_sources": [
+        "advanced/request-body-limits.md"
+      ],
+      "retrieved_sources": [
+        "advanced/request-body-limits.md",
+        "advanced/request-body-limits.md",
+        "advanced/request-body-limits.md",
+        "advanced/request-body-limits.md",
+        "advanced/additional-status-codes.md"
+      ],
+      "hit": true,
+      "first_match_rank": 1,
+      "reciprocal_rank": 1.0,
+      "expected_answer": "Set max_body_size (in bytes) on FastAPI(), an APIRouter/include_router(), or a path operation; exceeding it returns HTTP 413 Content Too Large. If middleware reads the request body before routing to a path operation, the app-level limit applies during that read and can reject uploads before reaching a router with a larger limit.",
+      "answer": "To limit request body size in FastAPI, you can set `max_body_size` in bytes when creating your `FastAPI` app, or pass it to `include_router()`. If the limit is exceeded, FastAPI returns an HTTP 413 Content Too Large response. If middleware reads the body before FastAPI selects a path operation, the app's limit applies to that read, and the middleware may reject the request before it reaches the appropriate path operation. [advanced/request-body-limits.md]",
+      "judge": {
+        "score": 0.5,
+        "correct": false,
+        "reason": "Missing detail about setting max_body_size on APIRouter or path operation, and the caveat about app-level limit applying during middleware read is partially correct but not fully explained."
+      },
+      "citations": {
+        "has_citation": true,
+        "has_expected_citation": true,
+        "cited_sources": [
+          "advanced/request-body-limits.md"
+        ]
+      }
+    }
+  ]
+}
