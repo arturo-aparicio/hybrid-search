@@ -6,9 +6,10 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 
-# Environment
+# Environment & local helper scripts
 .env
 .env.local
+env.sh
 
 # Downloaded docs & local Postgres volume
 data/
