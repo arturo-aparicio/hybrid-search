@@ -39,6 +39,7 @@ Postgres 17 + pgvector (Docker)
 | `ingest.py` | Heading-aware Markdown chunker, local embedding, Postgres loader |
 | `search.py` | Pure functions: `vector_search`, `keyword_search`, `rrf_merge`, `rerank`, `hybrid_search` + CLI |
 | `mcp_server.py` | Thin `mcp` v2 (`MCPServer`) stdio server exposing `search_docs` |
+| `app.py` | Tiny zero-dependency local web UI (`http://127.0.0.1:8000`) for query & answers |
 | `evals/golden.jsonl` | 30 real FastAPI questions (`exact_api`, `conceptual`, `nuance`) with reference answers & source pages |
 | `evals/eval.py` | Scores retrieval Hit@K, MRR, LLM-judged answer correctness, and citation presence |
 | `evals/baseline.json` | Saved baseline run + per-question diagnostics |
@@ -67,6 +68,9 @@ uv run python ingest.py
 # 5. Query from the CLI (shows rerank, RRF, vector rank/score, keyword rank/score)
 uv run python search.py "how do lifespan dependencies work?"
 uv run python search.py "max_body_size 413" --mode keyword --no-rerank
+
+# 5b. Or launch the tiny local web UI (http://127.0.0.1:8000)
+HF_HUB_OFFLINE=1 uv run python app.py
 
 # 6. Run evals (make sure `ollama serve` is running and `ollama pull qwen2.5:7b` is done)
 uv run python evals/eval.py --retrieval-only                 # fast (~2s) retrieval ablation
